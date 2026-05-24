@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header style="margin-bottom: 20px; border-bottom: 1px solid #000000; padding-bottom: 10px;">
+        <strong style="font-size: 1.2rem;">Ejercicios Razor Pages (SI II)</strong>
+        <nav style="margin-top: 10px; display: flex; gap: 15px;">
+            <a asp-page="/Index">Inicio</a>
+            <a asp-page="/Imc">Programa 1 (IMC)</a>
+            <a asp-page="/Cesar">Programa 2 (César)</a>
+            <a asp-page="/Binomio">Programa 3 (Binomio)</a>
+            <a asp-page="/Estadisticas">Programa 4 (Estadísticas)</a>
+        </nav>
+    </header>
+
+    <div class="container-minimal">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+@page
+@model EstadisticasModel
+@{
+    ViewData["Title"] = "Programa 4: Estadísticas";
+}
+
+<h2>Programa 4: Estadísticas de Arreglos Aleatorios</h2>
+
+<form method="post">
+    <p>Genere un arreglo con 20 números enteros aleatorios entre 0 y 100 para evaluar sus estadísticas.</p>
+    <div style="margin-top: 15px;">
+        <button type="submit" class="btn-minimal">Generar Arreglo</button>
+        <a asp-page="/Index" class="btn-secondary-minimal">Volver</a>
+    </div>
+</form>
+
+@if (Model.Calculated)
+{
+    <div class="result-minimal">
+        <h3>Estadísticas Generadas</h3>
+        
+        <p><strong>Arreglo Aleatorio:</strong> @string.Join(", ", Model.NumerosOriginales)</p>
+        
+        <p><strong>Arreglo Ordenado:</strong> 
+            @for (int i = 0; i < Model.NumerosOrdenados.Length; i++)
+            {
+                if (i == 9 || i == 10)
+                {
+                    <strong style="text-decoration: underline;">@Model.NumerosOrdenados[i]</strong>
+                }
+                else
+                {
+                    <span>@Model.NumerosOrdenados[i]</span>
+                }
+                if (i < Model.NumerosOrdenados.Length - 1)
+                {
+                    <span> </span>
+                }
+            }
+        </p>
+
+        <ul style="margin-top: 15px; padding-left: 20px;">
+            <li><strong>Suma de los números:</strong> @Model.Suma</li>
+            <li><strong>Media aritmética (Promedio):</strong> @Model.Promedio</li>
+            <li><strong>Mediana:</strong> @Model.Mediana (promedio de los valores centrales subrayados)</li>
+            <li><strong>Moda:</strong> 
+                @if (Model.Modas.Count > 0)
+                {
+                    <span>@string.Join(" y ", Model.Modas) (se repiten @Model.FrecuenciaModa veces)</span>
+                }
+                else
+                {
+                    <span>Sin moda (todos los números se presentan exactamente una vez)</span>
+                }
+            </li>
+        </ul>
+    </div>
+}

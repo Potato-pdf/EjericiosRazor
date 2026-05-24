@@ -1,0 +1,53 @@
+@page
+@model BinomioModel
+@{
+    ViewData["Title"] = "Programa 3: Binomio";
+}
+
+<h2>Programa 3: Evaluador del Binomio de Newton $(ax + by)^n$</h2>
+
+<form method="post">
+    <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+        <div style="flex: 1; min-width: 100px;">
+            <label for="paramA" class="glass-label">Coeficiente a:</label>
+            <input type="number" step="0.1" class="form-control-minimal" id="paramA" name="A" value="@Model.A" required />
+        </div>
+        <div style="flex: 1; min-width: 100px;">
+            <label for="paramX" class="glass-label">Variable x:</label>
+            <input type="number" step="0.1" class="form-control-minimal" id="paramX" name="X" value="@Model.X" required />
+        </div>
+        <div style="flex: 1; min-width: 100px;">
+            <label for="paramB" class="glass-label">Coeficiente b:</label>
+            <input type="number" step="0.1" class="form-control-minimal" id="paramB" name="B" value="@Model.B" required />
+        </div>
+        <div style="flex: 1; min-width: 100px;">
+            <label for="paramY" class="glass-label">Variable y:</label>
+            <input type="number" step="0.1" class="form-control-minimal" id="paramY" name="Y" value="@Model.Y" required />
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="paramN">Exponente n (entero positivo):</label>
+        <input type="number" min="0" max="100" class="form-control-minimal" id="paramN" name="N" value="@Model.N" required />
+    </div>
+
+    <p style="margin: 10px 0; font-family: monospace;">
+        Expresión: ( @Model.A &middot; @Model.X + @Model.B &middot; @Model.Y )^@Model.N
+    </p>
+
+    <div class="text-danger" asp-validation-summary="All"></div>
+
+    <div style="margin-top: 15px;">
+        <button type="submit" class="btn-minimal">Evaluar Binomio</button>
+        <a asp-page="/Index" class="btn-secondary-minimal">Volver</a>
+    </div>
+</form>
+
+@if (Model.Calculated)
+{
+    <div class="result-minimal">
+        <h3>Resultados Obtenidos</h3>
+        <p><strong>Cálculo directo $(ax+by)^n$:</strong> @Model.ResultadoDirecto</p>
+        <p><strong>Cálculo acumulando la sumatoria:</strong> @Model.ResultadoSumatoria</p>
+    </div>
+}

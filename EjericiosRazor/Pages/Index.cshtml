@@ -1,0 +1,27 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h1>Suite de Ejercicios Razor (SI II)</h1>
+<p>Seleccione uno de los programas para ejecutar su funcionalidad:</p>
+
+<ul class="menu-list">
+    <li>
+        <strong>Programa 1:</strong> 
+        <a asp-page="/Imc">Cálculo del Índice de Masa Corporal (IMC)</a>
+    </li>
+    <li>
+        <strong>Programa 2:</strong> 
+        <a asp-page="/Cesar">Cifrador y Decodificador César</a>
+    </li>
+    <li>
+        <strong>Programa 3:</strong> 
+        <a asp-page="/Binomio">Evaluador del Binomio de Newton</a>
+    </li>
+    <li>
+        <strong>Programa 4:</strong> 
+        <a asp-page="/Estadisticas">Estadísticas de Arreglos Aleatorios</a>
+    </li>
+</ul>

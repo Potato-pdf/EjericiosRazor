@@ -1,0 +1,50 @@
+@page
+@model ImcModel
+@{
+    ViewData["Title"] = "Programa 1: IMC";
+}
+
+<h2>Programa 1: Cálculo del Índice de Masa Corporal (IMC)</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label for="peso">Peso (Kilogramos):</label>
+        <input type="number" step="0.1" min="1" max="500" class="form-control-minimal" id="peso" name="Peso" value="@Model.Peso" placeholder="Ej. 70" required />
+    </div>
+
+    <div class="form-group">
+        <label for="altura">Altura (Metros):</label>
+        <input type="number" step="0.01" min="0.3" max="3" class="form-control-minimal" id="altura" name="Altura" value="@Model.Altura" placeholder="Ej. 1.75" required />
+    </div>
+
+    <div class="text-danger" asp-validation-summary="All"></div>
+
+    <div style="margin-top: 15px;">
+        <button type="submit" class="btn-minimal">Calcular IMC</button>
+        <a asp-page="/Index" class="btn-secondary-minimal">Volver</a>
+    </div>
+</form>
+
+@if (Model.Calculated)
+{
+    <div class="result-minimal">
+        <h3>Resultado del Cálculo</h3>
+        <p><strong>IMC calculado:</strong> @Model.ImcValue</p>
+        <p><strong>Clasificación:</strong> @Model.Clasificacion</p>
+        <p><strong>Recomendaciones:</strong> @Model.Recomendacion</p>
+        
+        @if (!string.IsNullOrEmpty(Model.ImageSrc))
+        {
+            <div style="margin-top: 15px;">
+                <strong>Imagen Recomendada:</strong>
+                <img src="@Model.ImageSrc" alt="Imagen recomendada para @Model.Clasificacion" style="max-width: 320px; width: 100%; height: auto; border: 1px solid #000000; display: block; margin-top: 5px;" />
+            </div>
+        }
+        else if (!string.IsNullOrEmpty(Model.ImageError))
+        {
+            <div style="margin-top: 10px; color: #555555; font-size: 0.85rem; font-family: monospace;">
+                <em>@Model.ImageError</em>
+            </div>
+        }
+    </div>
+}
